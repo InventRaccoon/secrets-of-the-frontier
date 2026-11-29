@@ -62,9 +62,14 @@ public class SotfNightingaleCMD extends BaseCommandPlugin
                 if (inkyFleet == null) return false;
                 FleetMemberAPI inkyMember = Global.getSector().getMemoryWithoutUpdate().getFleet(SotfIDs.MEM_NIGHTINGALE_FLEET).getFlagship();
                 List<FleetMemberAPI> pool = new ArrayList<FleetMemberAPI>();
-                pool.add(inkyMember);
+                List<FleetMemberAPI> storyPool = new ArrayList<FleetMemberAPI>();
+                if (Misc.isExtended()) {
+                    storyPool.add(inkyMember);
+                } else {
+                    pool.add(inkyMember);
+                }
 
-                dialog.showFleetMemberRecoveryDialog("Select ships to recover", pool, new ArrayList<FleetMemberAPI>(),
+                dialog.showFleetMemberRecoveryDialog("Select ships to recover", pool, storyPool,
                         new FleetMemberPickerListener() {
                             public void pickedFleetMembers(List<FleetMemberAPI> selected) {
                                 if (selected.isEmpty()) return;

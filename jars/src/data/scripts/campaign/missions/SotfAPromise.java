@@ -15,6 +15,7 @@ import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithSearch;
 import com.fs.starfarer.api.impl.campaign.missions.hub.ReqMode;
+import com.fs.starfarer.api.impl.campaign.procgen.DefenderDataOverride;
 import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.SalvageDefenderInteraction;
 import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial.PerShipData;
 import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial.ShipCondition;
@@ -134,7 +135,7 @@ public class SotfAPromise extends HubMissionWithSearch {
         station = spawnEntity(SotfIDs.APROMISE_STATION, new LocData(EntityLocationType.ORBITING_PLANET, null, system2));
         station.getMemoryWithoutUpdate().set("$apromise_anom", true);
         if (Misc.isExtended()) {
-            station.getMemoryWithoutUpdate().set(MemFlags.SALVAGE_DEFENDER_OVERRIDE, SotfIDs.APROMISE_STATION + "_ext");
+            station.getMemoryWithoutUpdate().set(MemFlags.SALVAGE_DEFENDER_OVERRIDE, new DefenderDataOverride(Factions.REMNANTS, 1f, 60f, 60f, 3));
         }
         //setEntityMissionRef(station, "$apromise_ref");
         makeImportant(station, "$apromise", Stage.RESCUE_SIERRA);

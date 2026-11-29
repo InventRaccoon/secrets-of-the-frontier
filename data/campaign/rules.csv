@@ -4360,10 +4360,7 @@ sotfLTinkyDamagedOpt,sotfLTinkyConvOpts,!$LTaskedDamaged,,,"sotfLTinkyAskDamaged
 sotfLTinkyWhatHappenedOpt,sotfLTinkyConvOpts,!$LTaskedWhatHappened,,,"sotfLTinkyAskWhatHappened:""What happened?""",
 sotfLTinkyWhatNowOpt,sotfLTinkyConvOpts,"!$LTaskedWhatNow
 $LTaskedQuestion",,,"sotfLTinkyAskWhatNow:""What now?""",
-sotfLTinkyRecoverOpt,sotfLTinkyConvOpts,"$LTaskedWhatNow
-!$global.extendedMode",,,sotfLTinkyRecover:Order the ODS Songless recovered and integrated into the fleet,
-sotfLTinkyRecoverOptExt,sotfLTinkyConvOpts,"$LTaskedWhatNow
-$global.extendedMode","SetStoryOption sotfLTinkyRecover 2 sotfLTinky_recover leadership ""Recovered Inky-Echo-Nightingale""",,sotfLTinkyRecover:Order the ODS Songless recovered and integrated into the fleet,
+sotfLTinkyRecoverOpt,sotfLTinkyConvOpts,$LTaskedWhatNow,,,sotfLTinkyRecover:Order the ODS Songless recovered and integrated into the fleet,
 sotfLTinkyCutCommsOpt,sotfLTinkyConvOpts,,,,cutCommLinkNoText:Cut the comm link,
 ,,,,,,
 sotfLTinkySierraResp,DialogOptionSelected,"$option == sotfLTinkyAskSierra
@@ -4539,7 +4536,7 @@ NGCAddShip dram_Light
 SotfNGCCMD cotlSmallText
 NGCSetDifficulty normal",,0:sotfNGC_cotlCont:Continue,
 sotfNGCCOTLOptExt,AddNewGameChoices,"SotfNGCCMD cotlUnlocked
-$extendedMode","SetTooltip sotfNGC_cotl ""You awoke from scheduled thawing of your cryosleep pod around a quiet star in the Sector's fringe. Whoever you once were marks your journey like fading stardust in the night sky and marks your skin in winding patterns. In your dreams you speak to a single bright star in the sky who follows you into the waking, your faithful protector.\n\nBegin with an advanced frigate and trade in your starting skill point for the ability to invoke your stalwart protector, Sirius, to mimic the fallen and fight by your side.""",,,
+$extendedMode","SetTooltip sotfNGC_cotl ""You awoke from scheduled thawing of your cryosleep pod around a quiet star in the Sector's fringe. Whoever you once were marks your journey like fading stardust in the night sky and marks your skin in winding patterns. In your dreams you speak to a single bright star in the sky who follows you into the waking, your faithful protector.\n\nBegin with an advanced frigate and trade in your starting skill point for the ability to invoke your stalwart protector, Sirius, to mimic the fallen and fight by your side.""",,"8:sotfNGC_cotl:A child of the lake, heir to occult technology (esoteric)",
 sotfNGCCOTLPickedExt,NewGameOptionSelected,"$option == sotfNGC_cotl
 $extendedMode","NGCAddShip sotf_thorn_Gatekeeper
 SotfNGCCMD cotlSmallText
