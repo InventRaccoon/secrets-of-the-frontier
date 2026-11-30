@@ -4344,15 +4344,13 @@ sotfLTbeaconDeny,DialogOptionSelected,$option == sotfLTdenyQuest,$player.ethosRu
 sotfLTAddMission,sotfLTTryStart,!$global.sotf_lostthread_ref,BeginMission sotf_lostthread,,,
 sotfLTAddMissionAlt,sotfLTTryStart,$global.sotf_lostthread_ref,Call $global.sotf_lostthread_ref updateStage,,,
 sotfLTinkyOCL,OpenCommLink,$entity.sotf_nightingaleFleet score:1000,"$menuState = fleetConvMain 0
-$inkyitOrShe = ""it""
-$inkyItOrShe = ""It""
-$inkyitsOrHer = ""its""
-$inkyitsOrHer = ""Its""
+FireBest sotfLTcheckRecoverable
 FireAll sotfLTinkyConvOpts","You order a comm-link opened to the dormant vessel. The line opens to a low buzzing sound, much akin to cosmic background radiation but interspersed with loud spikes of static.
 
 An image forms on the display. Two grey arcs curving upon each other and around a thin needle. Creatively interpreted, it almost resembles a figure shrouded by cloth or folded wings.
 
 The image stretches into a warped jumble of static accompanied by an ear-splitting audio tear. Just as quickly, it settles back into place, silent as a ghost. The only confirmation of activity on the other side is a quiet blip as malformed transponder data streams in, identifying the entity on the other side as ""Inky-Echo-Nightingale"".",,
+sotfLTallowRecoveryByDefault,sotfLTcheckRecoverable,!$global.extendedMode,$LTrecoverable = true,,,
 sotfLTinkySierraOpt,sotfLTinkyConvOpts,SotfSierraCMD checkSierra,,,sotfLTinkyAskSierra:Ask Sierra if she knows anything about this AI,
 sotfLTinkyDistressOpt,sotfLTinkyConvOpts,"$global.sotfLTplayerSawSignal
 !$LTaskedDistress",,,"sotfLTinkyAskDistress:""Was that your distress signal?""",
@@ -4360,7 +4358,10 @@ sotfLTinkyDamagedOpt,sotfLTinkyConvOpts,!$LTaskedDamaged,,,"sotfLTinkyAskDamaged
 sotfLTinkyWhatHappenedOpt,sotfLTinkyConvOpts,!$LTaskedWhatHappened,,,"sotfLTinkyAskWhatHappened:""What happened?""",
 sotfLTinkyWhatNowOpt,sotfLTinkyConvOpts,"!$LTaskedWhatNow
 $LTaskedQuestion",,,"sotfLTinkyAskWhatNow:""What now?""",
-sotfLTinkyRecoverOpt,sotfLTinkyConvOpts,$LTaskedWhatNow,,,sotfLTinkyRecover:Order the ODS Songless recovered and integrated into the fleet,
+sotfLTinkyRecoverExtOpt,sotfLTinkyConvOpts,"$LTaskedWhatNow
+!$LTrecoverable","SetStoryOption sotfLTinkyRecoverExt 2 sotfLTinkyRecoverExt technology ""Prepared Nightingale's ship for recovery""",,sotfLTinkyRecoverExt:Prepare special measures to recover the ODS Songless,
+sotfLTinkyRecoverOpt,sotfLTinkyConvOpts,"$LTaskedWhatNow
+$LTrecoverable",,,sotfLTinkyRecover:Order the ODS Songless recovered and integrated into the fleet,
 sotfLTinkyCutCommsOpt,sotfLTinkyConvOpts,,,,cutCommLinkNoText:Cut the comm link,
 ,,,,,,
 sotfLTinkySierraResp,DialogOptionSelected,"$option == sotfLTinkyAskSierra
@@ -4415,16 +4416,22 @@ sotfLTinkyDamagedResp,DialogOptionSelected,$option == sotfLTinkyAskDamaged,"$LTa
 $LTaskedQuestion = true
 FireBest sotfLTinkyAutoShips
 FireAll sotfLTinkyConvOpts","Through the comm-line, the AI submits a full ship status report dated to a few seconds ago. A precursory analysis indicates that $inkyitsOrHer ship has suffered severe damage requiring a full restoration to reach full capability. The majority of vital systems, however, appear to be in working order, and the ship could be restored to combat worthiness in short order.",,
-sotfLTinkyDamagedNoAuto,sotfLTinkyAutoShips,,,"Engineering picks through the report and comm-chatter flows as they assess possibilities to mothball and tug the automated ship, before discussion takes an unusual turn.
+sotfLTinkyDamagedNoAuto,sotfLTinkyAutoShips,$LTrecoverable,,"Engineering picks through the report and comm-chatter flows as they assess possibilities to mothball and tug the automated ship, before discussion takes an unusual turn.
 
 ""It's a curious thing,"" your chief engineer tells you. ""Droneships take a hell of a lot of jury-rigging and integration to fall into standard fleet structure."" A pause. ""Don't ask.""
 
 He pointedly brandishes a Tri-Pad with arcane schematics and diagrams. ""All that work's already been done - and cleaner than I've ever seen. Whoever designed the ship made sure it could easily fight alongside human forces.""",,
-sotfLTinkyDamagedAuto,sotfLTinkyAutoShips,SotfNightingaleCMD hasAutomated,,"Engineering picks through the report and comm-chatter flows as they assess possibilities to integrate the automated ship into the fleet's command structure.
+sotfLTinkyDamagedAuto,sotfLTinkyAutoShips,"SotfNightingaleCMD hasAutomated
+$LTrecoverable",,"Engineering picks through the report and comm-chatter flows as they assess possibilities to integrate the automated ship into the fleet's command structure.
 
 ""It's a curious thing,"" your chief engineer tells you. ""Droneships take a hell of a lot of jury-rigging before they'll fly true and proper alongside the regulars.""
 
 He pointedly brandishes a Tri-Pad with arcane schematics and diagrams. ""But look here. All that work's already been done - and cleaner than I've ever seen. Whoever designed the ship made sure it could easily fight alongside human forces.""",,
+sotfLTinkyDamagedExt,sotfLTinkyAutoShips,,,"Engineering picks through the report and comm-chatter flows as they assess possibilities to integrate the automated ship into the fleet's command structure.
+
+""It's a curious thing,"" your chief engineer tells you. ""Droneships take a hell of a lot of jury-rigging before they'll fly true and proper alongside the regulars.""
+
+He pointedly brandishes a Tri-Pad with arcane schematics and diagrams. ""That work was already done, it looks like, but some of the required integration tech's damaged. Going to take a hell of a lot of work to figure out what's missing and replace it.""",,
 sotfLTinkyWhatHappenedResp,DialogOptionSelected,"$option == sotfLTinkyAskWhatHappened
 !$LTknowInkyCapabilities","$LTaskedWhatHappened = true
 $LTaskedQuestion = true
@@ -4455,6 +4462,10 @@ All that I am is likely dust or less, except for little Nightingale, my last and
 Goodbye, then,"" the voice says, conflicted between hope and sorrow. ""I fly to destiny or death. When you find yours, may it be gentler than my own.""
 
 A burst of static. The rest of the package contains only malformed data.",,
+sotfLTinkyRecoverExt,DialogOptionSelected,$option == sotfLTinkyRecoverExt,"$LTrecoverable = true
+FireAll sotfLTinkyConvOpts","It takes a shift's worth of ingenuity between your engineering and technology officers while they reverse-engineer schematics for the propietary datalinks and comms receivers fitted to the ODS Songless.
+
+They come to you together. ""$PlayerSirOrMadam,"" Tech begins, ""Recovery should be a go whenever you're ready.""",,
 sotfLTinkyRecover,DialogOptionSelected,$option == sotfLTinkyRecover,SotfNightingaleCMD recoverInky,,,
 ,,,,,,
 sotfLTinkyRecoverCancel,sotfLTinkyCancel,,FireAll sotfLTinkyConvOptions,,,

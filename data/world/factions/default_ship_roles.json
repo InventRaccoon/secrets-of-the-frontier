@@ -132,8 +132,6 @@
 		
 		"sotf_anapausis_Strike":5,
 		"sotf_anapausis_Assault":5,
-		
-		"fallback":{"combatLarge":1},
 	},
 	
 	# Dustkeeper flagships when fleet is large
@@ -146,7 +144,6 @@
 		
 		"sotf_repose_Steadfast":3,
 		"fallback":{"sotf_flagship_small":1},
-		"fallback2":{"combatCapital":1},
 	},
 
 }

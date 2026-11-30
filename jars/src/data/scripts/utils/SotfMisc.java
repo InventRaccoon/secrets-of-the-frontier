@@ -146,7 +146,7 @@ public class SotfMisc {
         return ship;
     }
 
-    // check if player has Sierra in their fleet
+    // check if player has a ship that ignores the autoship point system in their fleet
     public static boolean playerHasNoAutoPenaltyShip() {
         boolean has = false;
         if (Global.getSector().getPlayerFleet() != null) {

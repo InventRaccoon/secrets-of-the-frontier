@@ -1,3 +1,8 @@
+Version 0.15.3a:
+- Fixed Nightingale recovery sequence in Survival Mode (with working SP gate)
+- Fixed A Promise station in Survival Mode having broken automated defenders
+- Fixed an issue in Dustkeeper fleet creation logic that could result in the wrong ship being picked as the fleet flagship
+
 Version 0.15.3:
 - Survival Mode:
 	- Haunted has no Manticore

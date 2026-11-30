@@ -49,7 +49,7 @@ public class SotfDustkeeperOfficerPlugin extends BaseGenerateFleetOfficersPlugin
 		List<FleetMemberAPI> auxiliaries = new ArrayList<>();
 		if (members.isEmpty()) return;
 
-		FleetMemberAPI flagship = null;
+		FleetMemberAPI flagship = fleet.getFlagship();
 
 		Map<String, AICoreOfficerPlugin> plugins = new HashMap<String, AICoreOfficerPlugin>();
 
@@ -122,9 +122,13 @@ public class SotfDustkeeperOfficerPlugin extends BaseGenerateFleetOfficersPlugin
 			if (member.isFighterWing()) continue;
 			if (!member.getVariant().hasHullMod(HullMods.AUTOMATED)) continue;
 
-			if (member.getVariant().hasHullMod(SotfIDs.HULLMOD_CWARSUITE) && member.isCapital()) {
-				flagship = member;
-			}
+//			if (member.getVariant().hasHullMod(SotfIDs.HULLMOD_CWARSUITE)) {
+//				if (flagship != null && !flagship.isCapital() && member.isCapital()) {
+//					flagship = member;
+//				} else if (flagship == null) {
+//					flagship = member;
+//				}
+//			}
 
 			float fp = member.getFleetPointCost();
 
@@ -288,12 +292,10 @@ public class SotfDustkeeperOfficerPlugin extends BaseGenerateFleetOfficersPlugin
 			withOfficers.add(allWithOfficers.get(0), 1f);
 		}
 
-		/*
-		 	Dustkeeper fleet commanders are always Annexes with Cyberwarfare
-		 */
 		if (flagship == null) {
 			flagship = withOfficers.pick();
 		}
+
 		if (flagship != null) {
 			PersonAPI commander = flagship.getCaptain();
 			if (params != null && params.commander != null) {
@@ -321,7 +323,7 @@ public class SotfDustkeeperOfficerPlugin extends BaseGenerateFleetOfficersPlugin
 				commander.setPostId(Ranks.POST_FLEET_COMMANDER);
 			}
 			fleet.setCommander(commander);
-			fleet.getFleetData().setFlagship(flagship);
+			//fleet.getFleetData().setFlagship(flagship);
 			addCommanderSkills(commander, fleet, params, numCommanderSkills, random);
 		}
 	}
